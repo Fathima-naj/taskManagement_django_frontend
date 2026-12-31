@@ -24,6 +24,9 @@ function Dashboard() {
         setError("");
         try {
             const response = await api.get("tasks/");
+            if (!Array.isArray(response.data)) {
+                throw new Error("The API returned an invalid task list.");
+            }
             setTasks(response.data);
         } catch (err) {
             setError("Unable to load tasks");
